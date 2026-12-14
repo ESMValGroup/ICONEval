@@ -12,10 +12,6 @@ on:
   schedule:
     - cron: 0 0 * * *  # once per day
 
-defaults:
-  run:
-    shell: pixi run bash -e {0}
-
 jobs:
   test:
     runs-on: ${{ matrix.os }}
@@ -24,12 +20,19 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
+          # - macos-latest  # takes very long; activate if anyone actually usses it
         environment:
+          - default
+          - esmvaltool-dev
           - test-py312
           - test-py313
           - test-py314
     name: ${{ matrix.os }} ${{ matrix.environment }}
+    # Run all steps in the environment installed by setup-pixi, without
+    # updating the lock file
+    defaults:
+      run:
+        shell: pixi run --frozen -e ${{ matrix.environment }} bash -e {0}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,7 +47,7 @@ jobs:
       - name: Check code quality
         run: pre-commit run --all
       - name: Run tests
-        run: pytest -n 2 --durations=10
+        run: pytest -n 2 --durations=10 --cov-report=xml:test-reports/coverage.xml --cov-report=html:test-reports/coverage_html --html=test-reports/report.html
       - name: Upload artifacts
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
