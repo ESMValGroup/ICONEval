@@ -57,9 +57,9 @@ iconeval = { path = ".", editable = true }
 [tool.pixi.environments]
 default = { features= ["esmvaltool", "dev", "test"], solve-group = "default" }
 esmvaltool-dev = { features= ["esmvaltool-dev", "dev", "test"], solve-group = "esmvaltool-dev" }
-test-py312 = { features = ["esmvaltool", "py312", "test"], solve-group = "py312" }
-test-py313 = { features = ["esmvaltool", "py313", "test"], solve-group = "py313" }
-test-py314 = { features = ["esmvaltool", "py314", "test"], solve-group = "py314" }
+test-py312 = { features = ["py312", "esmvaltool", "dev", "test"], solve-group = "py312" }
+test-py313 = { features = ["py313", "esmvaltool", "dev", "test"], solve-group = "py313" }
+test-py314 = { features = ["py314", "esmvaltool", "dev", "test"], solve-group = "py314" }
 
 [tool.pixi.feature.dev.dependencies]
 pre-commit = "*"
