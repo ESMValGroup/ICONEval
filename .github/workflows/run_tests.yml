@@ -24,9 +24,9 @@ jobs:
         environment:
           - default
           - esmvaltool-dev
-          - test-py312
           - test-py313
           - test-py314
+          - test-py315
     name: ${{ matrix.os }} ${{ matrix.environment }}
     # Run all steps in the environment installed by setup-pixi, without
     # updating the lock file

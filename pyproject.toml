@@ -7,7 +7,7 @@ authors = [
     {name = "Lisa Bock", email = "lisa.bock@dlr.de"},
 ]
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 keywords = ["ICON", "ESMValTool", "Earth System Model Evaluation"]
 license = {file = "LICENSE"}
 classifiers = [
@@ -17,9 +17,9 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Natural Language :: English",
     "Operating System :: POSIX :: Linux",
-    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Atmospheric Science",
     "Topic :: Scientific/Engineering :: Physics",
@@ -46,7 +46,7 @@ platforms = ["linux-64", "osx-arm64"]
 [tool.pixi.dependencies]
 fire = "*"
 loguru = "*"
-python = ">=3.12"
+python = ">=3.13"
 python-swiftclient = "*"
 pyyaml = "*"
 requests = "*"
@@ -57,9 +57,9 @@ iconeval = { path = ".", editable = true }
 [tool.pixi.environments]
 default = { features= ["esmvaltool", "dev", "test"], solve-group = "default" }
 esmvaltool-dev = { features= ["esmvaltool-dev", "dev", "test"], solve-group = "esmvaltool-dev" }
-test-py312 = { features = ["py312", "esmvaltool", "dev", "test"], solve-group = "py312" }
 test-py313 = { features = ["py313", "esmvaltool", "dev", "test"], solve-group = "py313" }
 test-py314 = { features = ["py314", "esmvaltool", "dev", "test"], solve-group = "py314" }
+test-py315 = { features = ["py315", "esmvaltool", "dev", "test"], solve-group = "py315" }
 
 [tool.pixi.feature.dev.dependencies]
 pre-commit = "*"
@@ -115,7 +115,7 @@ prov-core = "*"
 psutil = "*"
 py-cordex = "*"
 pybtex = "*"
-python = ">=3.12"
+python = ">=3.13"
 python-stratify = ">=0.3"
 pyyaml = "*"
 requests = "*"
@@ -146,14 +146,14 @@ pytest-html = "*"
 pytest-mock = "*"
 pytest-xdist = "*"
 
-[tool.pixi.feature.py312.dependencies]
-python = "3.12.*"
-
 [tool.pixi.feature.py313.dependencies]
 python = "3.13.*"
 
 [tool.pixi.feature.py314.dependencies]
 python = "3.14.*"
+
+[tool.pixi.feature.py315.dependencies]
+python = "3.15.*"
 
 
 [tool.codespell]
