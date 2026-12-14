@@ -20,7 +20,7 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
+          # - macos-latest  # takes very long; activate if anyone actually usses it
         environment:
           - default
           - esmvaltool-dev
