@@ -18,13 +18,14 @@ on:
   schedule:
     - cron: 0 0 1 * *  # once per month
 
-defaults:
-  run:
-    shell: pixi run bash -e {0}
-
 jobs:
   check_tag_table:
     runs-on: ubuntu-latest
+    # Run all steps in the environment installed by setup-pixi, without
+    # updating the lock file
+    defaults:
+      run:
+        shell: pixi run --frozen bash -e {0}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
