@@ -45,7 +45,7 @@ jobs:
       - name: Check code quality
         run: pre-commit run --all
       - name: Run tests
-        run: pytest -n 2 --durations=10
+        run: pytest -n 2 --durations=10 --cov-report=xml:test-reports/coverage.xml --cov-report=html:test-reports/coverage_html --html=test-reports/report.html
       - name: Upload artifacts
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
