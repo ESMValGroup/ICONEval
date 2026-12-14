@@ -142,6 +142,7 @@ esmvaltool = { git = "https://github.com/ESMValGroup/ESMValTool.git", branch = "
 pytest = "*"
 pytest-cov = "*"
 pytest-datadir = "*"
+pytest-html = "*"
 pytest-mock = "*"
 pytest-xdist = "*"
 
