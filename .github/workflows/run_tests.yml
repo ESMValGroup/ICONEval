@@ -22,6 +22,8 @@ jobs:
           - ubuntu-latest
           - macos-latest
         environment:
+          - default
+          - esmvaltool-dev
           - test-py312
           - test-py313
           - test-py314
