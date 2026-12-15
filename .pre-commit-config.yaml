@@ -22,7 +22,7 @@ repos:
         args: [--fix]
       - id: ruff-format
   - repo: https://github.com/pyrefly-org/pyrefly-pre-commit
-    rev: 1.5.1
+    rev: 1.5.2
     hooks:
       - id: pyrefly-check
         pass_filenames: false
