@@ -28,5 +28,5 @@ updates:
         patterns:
           - "*"
     labels:
-      - automatedPR
+      - auto pr
       - dependencies
