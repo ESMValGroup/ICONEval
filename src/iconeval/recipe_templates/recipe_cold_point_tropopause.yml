@@ -4,9 +4,9 @@
 #TAGS hovmoeller
 ---
 documentation:
-  title: Tropical Cold-point Tropopause (CPT) Hovmoeller diagnostic.
+  title: Tropical Cold-point Tropopause (CPT) Hovmöller diagnostic.
   description: >
-    Evaluates tropical (20S-20N) CPT structure using longitude-time Hovmoeller
+    Evaluates tropical (20S-20N) CPT structure using longitude-time Hovmöller
     plots. CPT is defined as the minimum temperature level between 500 and 10
     hPa. Plot colors show CPT pressure and contour lines show, in separate
     panels, CPT temperature, CPT specific humidity and CPT RH over ice.
@@ -47,7 +47,7 @@ preprocessors:
 diagnostics:
 
   tropical_cpt_hovmoeller:
-    description: Tropical CPT Hovmoeller with pressure shading and CPT contours.
+    description: Tropical CPT Hovmöller with pressure shading and CPT contours.
     themes:
       - phys
     realms:
