@@ -1,6 +1,7 @@
 #TAGS atmosphere
 #TAGS temperature
 #TAGS convection
+#TAGS hovmoeller
 ---
 documentation:
   title: Tropical Cold-point Tropopause (CPT) Hovmoeller diagnostic.
