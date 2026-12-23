@@ -64,7 +64,6 @@ diagnostics:
     description: Lag-regression Hovmöller diagrams of the Madden-Julian Oscillation (MJO).
     themes:
       - phys
-      - clouds
     realms:
       - atmos
     variables:

@@ -1,0 +1,152 @@
+#TAGS atmosphere
+#TAGS mjo
+#TAGS precipitation
+#TAGS daily
+---
+documentation:
+  title: Wheeler-Kiladis wavenumber-frequency spectra
+  description:
+    Computes the Wheeler-Kiladis (1999) wavenumber-frequency spectra of
+    variables for the equatorial region.
+  authors:
+    - xavier_prince
+
+
+# YAML anchors for later use
+
+datasets_pr: &datasets_pr
+  - {project: OBS6, dataset: NCEP-NCAR-R1, type: reanaly, version: "1", tier: 2, alias: ERA5, timerange: "{{timerange}}"}  # 19480101/20221130
+
+datasets_rlut: &datasets_rlut
+  - {project: OBS6, dataset: NCEP-NCAR-R1, type: reanaly, version: "1", tier: 2, alias: ERA5, timerange: "{{timerange}}"}  # 19480101/20221130
+
+datasets_ua: &datasets_ua
+  - {project: OBS6, dataset: NCEP-NCAR-R1, type: reanaly, version: "1", tier: 2, alias: ERA5, timerange: "{{timerange}}"}  # 19480101/20221130
+
+supplementary_variables: &supplementary_variables
+  - {short_name: areacella, skip: true}
+  - {short_name: areacello, skip: true}
+  - {short_name: sftlf, skip: true}
+  - {short_name: sftof, skip: true}
+
+extract_region: &extract_region
+  start_longitude: 0
+  end_longitude: 360
+  start_latitude: -15
+  end_latitude: 15
+
+mjo_script: &mjo_script
+  script: mjo/mjo_diag.py
+  contour_levels:
+    raw:
+      precipitation: [-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
+      toa_outgoing_longwave_flux: [-1.3, -1.2, -1.1, -1.0, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.1, 1.2, 1.3]
+      x_wind_850hPa: [-3.25, -3.0, -2.75, -2.5, -2.25, -2.0, -1.75, -1.5, -1.25, -1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5]
+      x_wind_200hPa: [-3.3, -3.0, -2.7, -2.4, -2.1, -1.8, -1.5, -1.2, -0.9, -0.6, -0.3, 0.0, 0.3, 0.6, 0.9, 1.2]
+    ratio:
+      asym:
+        precipitation: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.6, 1.7]
+        toa_outgoing_longwave_flux: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8]
+        x_wind_850hPa: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9]
+        x_wind_200hPa: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.0]
+      sym:
+        precipitation: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.6, 1.7]
+        toa_outgoing_longwave_flux: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.4, 1.7, 2.0, 2.4, 2.8, 3.2]
+        x_wind_850hPa: [0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8]
+        x_wind_200hPa: [0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8]
+    season_spectra_levels:
+      precipitation: [0.0, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05]
+      toa_outgoing_longwave_flux: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2]
+      x_wind_850hPa: [0.007, 0.014, 0.021, 0.028, 0.035, 0.042, 0.049, 0.056, 0.063]
+      x_wind_200hPa: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45]
+
+
+datasets: "{{dataset_list}}"
+
+
+preprocessors:
+
+  preprocess_pr:
+    custom_order: true
+    align_metadata:
+      target_project: OBS6
+    regrid:
+      target_grid: 2x2
+      scheme: area_weighted
+    extract_region: *extract_region
+    convert_units:
+      units: mm day-1
+
+  preprocess_rlut:
+    custom_order: true
+    align_metadata:
+      target_project: OBS6
+    regrid:
+      target_grid: 2x2
+      scheme: area_weighted
+    extract_region: *extract_region
+
+  preprocess_ua:
+    custom_order: true
+    align_metadata:
+      target_project: OBS6
+    extract_levels:
+      levels: [85000.0, 20000.0]
+      scheme: linear
+    regrid:
+      target_grid: 2x2
+      scheme: area_weighted
+    extract_region: *extract_region
+
+
+diagnostics:
+
+  equatorial_waves_spectra_pr:
+    description: Equatorial waves spectra for precipiation.
+    themes:
+      - phys
+    realms:
+      - atmos
+    variables:
+      pr:
+        mip: day
+        preprocessor: preprocess_pr
+        additional_datasets: *datasets_pr
+        supplementary_variables: *supplementary_variables
+        ensemble: ""  # expected by diagnostic
+    scripts:
+      mjo: *mjo_script
+
+  equatorial_waves_spectra_rlut:
+    description: Equatorial waves spectra for TOA outgoing longwave radiation.
+    themes:
+      - phys
+    realms:
+      - atmos
+    variables:
+      rlut:
+        mip: day
+        preprocessor: preprocess_rlut
+        additional_datasets: *datasets_rlut
+        supplementary_variables: *supplementary_variables
+        ensemble: ""  # expected by diagnostic
+    scripts:
+      mjo: *mjo_script
+
+  equatorial_waves_spectra_ua:
+    description: Equatorial waves spectra for zonal wind.
+    themes:
+      - phys
+    realms:
+      - atmos
+    variables:
+      ua:
+        mip: day
+        preprocessor: preprocess_ua
+        additional_datasets: *datasets_ua
+        supplementary_variables: *supplementary_variables
+        ensemble: ""  # expected by diagnostic
+        lat_var: lat
+        lon_var: lon
+    scripts:
+      mjo: *mjo_script

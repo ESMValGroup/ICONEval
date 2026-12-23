@@ -73,7 +73,6 @@ diagnostics:
       \ (MJO)."
     themes:
     - phys
-    - clouds
     realms:
     - atmos
     variables:
