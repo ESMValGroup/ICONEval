@@ -1,10 +1,11 @@
 #TAGS atmosphere
 #TAGS mjo
 #TAGS precipitation
+#TAGS convection
 #TAGS daily
 ---
 documentation:
-  title: Wheeler-Kiladis wavenumber-frequency spectra
+  title: Wheeler-Kiladis Wavenumber-Frequency Spectra.
   description: Computes the Wheeler-Kiladis (1999) wavenumber-frequency spectra of
     variables for the equatorial region.
   authors:
